@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Manual completo del sistema Shalomsoft - Gestión médica integral">
+  <title>Manual Shalomsoft - Sistema de Gestión Médica</title>
+  <link rel="icon" href="img/shalom25.png">
+  <style>
+    /* === VARIABLES CSS === */
+    :root {
+      --color-primary: #3c6b1b;
+      --color-primary-light: #8DBD39;
+      --color-primary-dark: #2e5114;
+      --color-section-a: #3c6b1b;
+      --color-section-b: #FF9800;
+      --color-section-c: #2196F3;
+      --color-section-d: #9C27B0;
+      --color-bg: #ffffff;
+      --color-text: #000;
+      --color-text-secondary: #444;
+      --color-border: #ddd;
+      --color-success: #4CAF50;
+      --color-warning: #FF9800;
+      --color-danger: #f44336;
+      --color-info: #2196F3;
+      --shadow-sm: 0 2px 5px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+      --shadow-lg: 0 4px 15px rgba(0, 0, 0, 0.08);
+      --shadow-xl: 0 8px 25px rgba(0, 0, 0, 0.15);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-fast: all 0.2s ease;
+      --border-radius-sm: 4px;
+      --border-radius-md: 8px;
+      --border-radius-lg: 10px;
+      --border-radius-xl: 12px;
+      --spacing-xs: 5px;
+      --spacing-sm: 10px;
+      --spacing-md: 15px;
+      --spacing-lg: 20px;
+      --spacing-xl: 30px;
+    }
+
+    /* === DARK MODE VARIABLES === */
+    [data-theme="dark"] {
+      --color-bg: #1a1a1a;
+      --color-text: #f0f0f0;
+      --color-text-secondary: #b0b0b0;
+      --color-border: #444;
+      --color-primary-light: #9ec95a;
+    }
+
+    /* === RESET Y BASE === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--color-bg);
+      background-size: cover;
+      min-height: 100vh;
+      position: relative;
+      color: var(--color-text);
+      line-height: 1.6;
+      transition: var(--transition);
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--color-bg);
+      z-index: -1;
+      transition: var(--transition);
+    }
+
+    /* === UTILITIES === */
+    .text-center {
+      text-align: center;
+    }
+
+    .text-left {
+      text-align: left;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .mt-1 {
+      margin-top: var(--spacing-sm);
+    }
+
+    .mt-2 {
+      margin-top: var(--spacing-md);
+    }
+
+    .mt-3 {
+      margin-top: var(--spacing-lg);
+    }
+
+    .mb-1 {
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .mb-2 {
+      margin-bottom: var(--spacing-md);
+    }
+
+    .mb-3 {
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .p-1 {
+      padding: var(--spacing-sm);
+    }
+
+    .p-2 {
+      padding: var(--spacing-md);
+    }
+
+    .p-3 {
+      padding: var(--spacing-lg);
+    }
+
+    /* === PROGRESS BAR === */
+    .progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: #f0f0f0;
+      z-index: 9999;
+      transition: var(--transition);
+    }
+
+    [data-theme="dark"] .progress-container {
+      background: #333;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--color-primary-light);
+      width: 0%;
+      transition: width 0.3s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    /* === TOAST NOTIFICATION === */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      color: var(--color-text);
+      padding: 15px 25px;
+      border-radius: var(--border-radius-md);
+      box-shadow: var(--shadow-xl);
+      z-index: 9999;
+      transform: translateX(400px);
+      opacity: 0;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid var(--color-primary-light);
+    }
+
+    [data-theme="dark"] .toast {
+      background: #2d2d2d;
+      color: #f0f0f0;
+    }
+
+    .toast.show {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .toast.success {
+      border-left-color: var(--color-success);
+    }
+
+    .toast.warning {
+      border-left-color: var(--color-warning);
+    }
+
+    .toast.error {
+      border-left-color: var(--color-danger);
+    }
+
+    .toast.info {
+      border-left-color: var(--color-info);
+    }
+
+    /* === PORTADA === */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 248, 255, 0.95) 100%);
+    }
+
+    [data-theme="dark"] .hero {
+      background: linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(30, 30, 40, 0.95) 100%);
+    }
+
+    .main-title {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+      margin-bottom: 0.5rem;
+      max-width: 80%;
+      color: var(--color-primary);
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+      font-weight: 500;
+      max-width: 60%;
+      opacity: 0.9;
+      color: var(--color-text-secondary);
+      margin-top: 10px;
+    }
+
+    /* === CONTROL DE TEMAS === */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--color-border);
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    [data-theme="dark"] .theme-toggle {
+      background: #2d2d2d;
+      border-color: #555;
+    }
+
+    .theme-toggle:hover {
+      transform: rotate(30deg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .theme-toggle svg {
+      width: 24px;
+      height: 24px;
+      transition: var(--transition);
+    }
+
+    /* === MENÚ DE NAVEGACIÓN === */
+    .menu-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .menu-toggle {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--color-primary-light);
+      border-radius: var(--border-radius-md);
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-text);
+    }
+
+    [data-theme="dark"] .menu-toggle {
+      background: #2d2d2d;
+      border-color: #555;
+      color: #f0f0f0;
+    }
+
+    .menu-toggle:hover {
+      background: var(--color-primary-light);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .menu-toggle:focus {
+      outline: 3px solid rgba(141, 189, 57, 0.3);
+      outline-offset: 2px;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-md);
+      box-shadow: var(--shadow-md);
+      min-width: 280px;
+      z-index: 1001;
+      margin-top: 8px;
+      max-height: 65vh;
+      overflow-y: auto;
+      transition: var(--transition);
+      animation: slideDown 0.25s ease;
+    }
+
+    [data-theme="dark"] .dropdown-menu {
+      background: #252525;
+      border-color: #444;
+      color: #f0f0f0;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .search-container {
+      padding: 12px;
+      border-bottom: 1px solid var(--color-border);
+      background: #f9f9f9;
+    }
+
+    [data-theme="dark"] .search-container {
+      background: #2d2d2d;
+      border-color: #444;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-sm);
+      font-size: 0.9rem;
+      box-sizing: border-box;
+      transition: var(--transition);
+      background: white;
+      color: var(--color-text);
+    }
+
+    [data-theme="dark"] .search-input {
+      background: #333;
+      border-color: #555;
+      color: #f0f0f0;
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--color-primary-light);
+      outline-offset: 2px;
+      border-color: var(--color-primary-light);
+      box-shadow: 0 0 0 3px rgba(141, 189, 57, 0.1);
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 12px 20px;
+      text-decoration: none;
+      color: var(--color-text-secondary);
+      font-weight: 500;
+      transition: var(--transition);
+      border-left: 3px solid transparent;
+      position: relative;
+    }
+
+    [data-theme="dark"] .dropdown-menu a {
+      color: #e0e0e0;
+    }
+
+    .dropdown-menu a::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--color-primary-light);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.2s ease;
+    }
+
+    .dropdown-menu a:hover,
+    .dropdown-menu a.active {
+      background: #f0f8ff;
+      color: var(--color-primary-light);
+    }
+
+    [data-theme="dark"] .dropdown-menu a:hover,
+    [data-theme="dark"] .dropdown-menu a.active {
+      background: #333;
+      color: var(--color-primary-light);
+    }
+
+    .dropdown-menu a:hover::before,
+    .dropdown-menu a.active::before {
+      transform: scaleY(1);
+    }
+
+    .dropdown-menu.active {
+      display: block;
+    }
+
+    /* === BREADCRUMBS === */
+    .breadcrumbs {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 0;
+      color: var(--color-text-secondary);
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+
+    .breadcrumbs a {
+      color: var(--color-primary-light);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .breadcrumbs a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumbs span:not(:last-child)::after {
+      content: '›';
+      margin-left: 8px;
+      color: var(--color-text-secondary);
+    }
+
+    /* === ÍNDICE - ESTRUCTURA SEMÁNTICA === */
+    .index-section {
+      position: relative;
+      margin-bottom: 30px;
+      padding: 25px;
+      background: #f9f9f9;
+      border-radius: var(--border-radius-md);
+      border-left: 5px solid var(--color-section-a);
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .index-section {
+      background: #252525;
+      border-color: var(--color-section-a);
+    }
+
+    .index-section:hover {
+      transform: translateX(5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .index-section.section-b {
+      border-left-color: var(--color-section-b);
+    }
+
+    .index-section.section-c {
+      border-left-color: var(--color-section-c);
+    }
+
+    .index-section.section-d {
+      border-left-color: var(--color-section-d);
+    }
+
+    .index-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--color-section-a);
+    }
+
+    .index-section.section-b .index-header {
+      border-bottom-color: var(--color-section-b);
+    }
+
+    .index-section.section-c .index-header {
+      border-bottom-color: var(--color-section-c);
+    }
+
+    .index-section.section-d .index-header {
+      border-bottom-color: var(--color-section-d);
+    }
+
+    .section-badge {
+      background: var(--color-section-a);
+      color: white;
+      padding: 10px 15px;
+      border-radius: var(--border-radius-sm);
+      font-weight: bold;
+      text-align: center;
+      min-width: 180px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: var(--transition);
+    }
+
+    .section-badge:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .section-badge.section-b {
+      background: var(--color-section-b);
+    }
+
+    .section-badge.section-c {
+      background: var(--color-section-c);
+    }
+
+    .section-badge.section-d {
+      background: var(--color-section-d);
+    }
+
+    .section-badge small {
+      display: block;
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .index-list {
+      list-style: none;
+    }
+
+    .index-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 0;
+      position: relative;
+      padding-bottom: 8px;
+      transition: var(--transition);
+    }
+
+    .index-item:hover {
+      transform: translateX(3px);
+    }
+
+    .index-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 40px;
+      border-bottom: 1px dotted var(--color-section-a);
+      transition: var(--transition);
+    }
+
+    .index-section.section-b .index-item::after {
+      border-bottom-color: var(--color-section-b);
+    }
+
+    .index-section.section-c .index-item::after {
+      border-bottom-color: var(--color-section-c);
+    }
+
+    .index-section.section-d .index-item::after {
+      border-bottom-color: var(--color-section-d);
+    }
+
+    .index-item-text {
+      flex: 1;
+      padding-right: 15px;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      transition: var(--transition);
+    }
+
+    .index-item:hover .index-item-text {
+      color: var(--color-primary-light);
+    }
+
+    .index-item-page {
+      color: var(--color-section-a);
+      font-weight: bold;
+      width: 30px;
+      text-align: right;
+      font-size: 0.95rem;
+      min-width: 30px;
+    }
+
+    .index-section.section-b .index-item-page {
+      color: var(--color-section-b);
+    }
+
+    .index-section.section-c .index-item-page {
+      color: var(--color-section-c);
+    }
+
+    .index-section.section-d .index-item-page {
+      color: var(--color-section-d);
+    }
+
+    .index-separator {
+      height: 2px;
+      background: var(--color-border);
+      margin: 25px 0;
+      transition: var(--transition);
+    }
+
+    [data-theme="dark"] .index-separator {
+      background: #444;
+    }
+
+    /* === SECCIONES DEL MANUAL === */
+    .section {
+      padding: 80px 20px;
+      width: 85% !important;
+      margin: 0 auto 40px;
+      background: white;
+      border-radius: var(--border-radius-lg);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      transition: var(--transition);
+    }
+
+    [data-theme="dark"] .section {
+      background: #252525;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 8px;
+      height: 100%;
+      background: var(--color-primary-light);
+      border-radius: var(--border-radius-lg) 0 0 var(--border-radius-lg);
+      transition: var(--transition);
+    }
+
+    .section.active {
+      box-shadow: var(--shadow-xl);
+      transform: translateY(-5px);
+    }
+
+    .section h2 {
+      color: var(--color-primary);
+      margin-bottom: 20px;
+      font-size: clamp(1.5rem, 3vw, 1.8rem);
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--color-primary-light);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .section p {
+      line-height: 1.7;
+      color: var(--color-text-secondary);
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+
+    .section img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--border-radius-md);
+      margin: 15px 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      display: block;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .section img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    /* === NOTAS Y ALERTAS === */
+    .alert {
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: var(--border-radius-sm);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border-left-width: 4px;
+      border-left-style: solid;
+    }
+
+    .alert strong {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .alert-icon {
+      font-size: 1.2rem;
+      min-width: 24px;
+    }
+
+    .note {
+      background: #fff8e1;
+      border-left-color: #ffc107;
+      color: #5d4037;
+    }
+
+    .summary {
+      background: #e8f5e9;
+      border-left-color: var(--color-primary-light);
+      color: var(--color-primary-dark);
+    }
+
+    .warning {
+      background: #ffebee;
+      border-left-color: #f44336;
+      color: #c62828;
+    }
+
+    .info {
+      background: #e3f2fd;
+      border-left-color: #2196F3;
+      color: #0d47a1;
+    }
+
+    .success {
+      background: #e8f5e9;
+      border-left-color: #4CAF50;
+      color: #2e7d32;
+    }
+
+    [data-theme="dark"] .note {
+      background: #3d3929;
+      color: #ffecb3;
+    }
+
+    [data-theme="dark"] .summary {
+      background: #283528;
+      color: #c8e6c9;
+    }
+
+    [data-theme="dark"] .warning {
+      background: #3d2a2a;
+      color: #ffcdd2;
+    }
+
+    [data-theme="dark"] .info {
+      background: #26384a;
+      color: #bbdefb;
+    }
+
+    [data-theme="dark"] .success {
+      background: #283528;
+      color: #c8e6c9;
+    }
+
+    /* === BOTÓN VOLVER ARRIBA === */
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--color-primary-light);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+      z-index: 999;
+      transition: var(--transition);
+      opacity: 0;
+      visibility: hidden;
+      border: none;
+      cursor: pointer;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      animation: bounceIn 0.5s ease;
+    }
+
+    @keyframes bounceIn {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .back-to-top:hover {
+      background-color: var(--color-primary-dark);
+      transform: translateY(-3px) scale(1.1);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+    }
+
+    /* === PASOS NUMERADOS === */
+    .step-list {
+      counter-reset: step-counter;
+      margin: 20px 0;
+      padding-left: 20px;
+    }
+
+    .step-item {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 55px;
+      margin-bottom: 18px;
+      line-height: 1.6;
+      transition: var(--transition);
+    }
+
+    .step-item:hover {
+      transform: translateX(5px);
+    }
+
+    .step-item::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 35px;
+      height: 35px;
+      background: var(--color-primary-light);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size: 1rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      transition: var(--transition);
+    }
+
+    .step-item:hover::before {
+      transform: scale(1.1);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* === NAVIGACIÓN ENTRE SECCIONES === */
+    .section-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    [data-theme="dark"] .section-nav {
+      border-color: #444;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: white;
+      color: var(--color-primary);
+      text-decoration: none;
+      border-radius: var(--border-radius-md);
+      font-weight: 600;
+      transition: var(--transition);
+      border: 2px solid var(--color-border);
+    }
+
+    [data-theme="dark"] .nav-btn {
+      background: #333;
+      color: #f0f0f0;
+      border-color: #555;
+    }
+
+    .nav-btn:hover {
+      background: var(--color-primary-light);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-primary-light);
+    }
+
+    .nav-btn.prev svg {
+      transform: rotate(180deg);
+    }
+
+    /* === ESTILOS PARA IMPRESIÓN === */
+    @media print {
+
+      .menu-container,
+      .back-to-top,
+      .progress-container,
+      .theme-toggle,
+      .section-nav {
+        display: none !important;
+      }
+
+      body {
+        background: white !important;
+      }
+
+      body::before {
+        display: none;
+      }
+
+      .section {
+        box-shadow: none !important;
+        margin: 20px 0 !important;
+        page-break-inside: avoid;
+        border: 1px solid #ddd;
+      }
+
+      .section::before {
+        display: none;
+      }
+
+      img {
+        max-width: 100% !important;
+        page-break-inside: avoid;
+        border: 1px solid #ddd;
+      }
+
+      .alert {
+        break-inside: avoid;
+      }
+    }
+
+    /* === MEDIA QUERIES === */
+    @media (max-width: 768px) {
+      .main-title {
+        font-size: 2rem;
+        max-width: 95%;
+      }
+
+      .subtitle {
+        font-size: 0.85rem;
+        max-width: 85%;
+      }
+
+      .section {
+        padding: 40px 15px;
+        width: 95% !important;
+      }
+
+      .menu-container {
+        top: auto;
+        bottom: 20px;
+        right: 50%;
+        transform: translateX(50%);
+        width: 90%;
+        max-width: 400px;
+      }
+
+      .theme-toggle {
+        top: auto;
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .dropdown-menu {
+        width: 100%;
+        max-height: 50vh;
+        top: -100%;
+        right: 0;
+        left: 0;
+      }
+
+      .dropdown-menu.active {
+        top: -100%;
+        animation: slideUpMobile 0.3s ease forwards;
+      }
+
+      @keyframes slideUpMobile {
+        from {
+          top: -100%;
+          opacity: 0;
+        }
+
+        to {
+          top: -100%;
+          opacity: 1;
+          transform: translateY(100%);
+        }
+      }
+
+      .index-item::after {
+        right: 35px;
+      }
+
+      .section-badge {
+        min-width: 150px;
+        padding: 8px 12px;
+      }
+
+      .index-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      .section-nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .nav-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .main-title {
+        font-size: 1.6rem;
+      }
+
+      .section h2 {
+        font-size: 1.4rem;
+      }
+
+      .index-item-text {
+        font-size: 0.85rem;
+      }
+
+      .index-item-page {
+        font-size: 0.85rem;
+      }
+
+      .step-item::before {
+        width: 30px;
+        height: 30px;
+        font-size: 0.9rem;
+      }
+
+      .step-item {
+        padding-left: 50px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- PROGRESS BAR -->
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast" id="toast"></div>
+
+  <!-- CONTROL DE TEMAS -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar modo claro/oscuro">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+    </svg>
+
+  </button>
+
+  <div id="inicio" class="hero">
+    <!-- MENÚ DESPLEGABLE -->
+    <div class="menu-container" role="navigation" aria-label="Menú de navegación">
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="dropdownMenu">
+        <span>☰</span> Menú
+      </button>
+      <div class="dropdown-menu" id="dropdownMenu" role="menu">
+        <div class="search-container">
+          <input type="text" class="search-input" id="menuSearch" placeholder="Buscar módulo..."
+            aria-label="Buscar en el menú">
+        </div>
+        <a href="#inicio" role="menuitem">🏠 INICIO</a>
+        <a href="#INDICE" role="menuitem">📖 ÍNDICE</a>
+        <a href="#modulo0" role="menuitem">0️⃣ ABRIR SISTEMA</a>
+        <a href="#modulo1" role="menuitem">1️⃣ CREACIÓN DE PACIENTE</a>
+        <a href="#modulo2" role="menuitem">2️⃣ SIN AUTORIZAR</a>
+        <a href="#modulo3" role="menuitem">3️⃣ AUTORIZAR PACIENTES</a>
+        <a href="#modulo4" role="menuitem">4️⃣ DEUDA ANTERIOR</a>
+        <a href="#modulo5" role="menuitem">5️⃣GENERAR ARCHIVO PARA ARS</a>
+        <a href="#modulo6" role="menuitem">6️⃣ CREAR OTRA FACTURA AL MISMO PACIENTE</a>
+        <a href="#modulo7" role="menuitem">7️⃣ COLOCAR FACTURA A PLAZOS </a>
+        <a href="#modulo8" role="menuitem">8️⃣ REFACTURAR</a>
+        <a href="#modulo9" role="menuitem">9️⃣ PORCENTAJE A LAS FACTURAS</a>
+        <a href="#modulo10" role="menuitem">🔟 CAMBIAR NUMERO DE AUTORIZACION EN FACTURA</a>
+        <a href="#modulo11" role="menuitem">1️⃣1️⃣CAMBIAR LA FORMA DE PAGO A UN DOCUMENTO</a>
+        <a href="#modulo12" role="menuitem">1️⃣2️⃣ COBRAR A PACIENTES- PENDIENTES DE COBRO</a>
+        <a href="#modulo13" role="menuitem">1️⃣3️⃣ REIMPRIMIR</a>
+        <a href="#modulo14" role="menuitem">1️⃣4️⃣ DEVOLUCION A PACIENTE</a>
+        <a href="#modulo15" role="menuitem">1️⃣5️⃣ SERVICIOS ANEXAR DOCUMENTOS</a>
+        <a href="#modulo16" role="menuitem">1️⃣6️⃣ ENVIO Y RECEPCION DE FACTURAS</a>
+        <a href="#modulo17" role="menuitem">1️⃣7️⃣ CONSULTA DE PRECIO DE UN SERVICIO</a>
+        <a href="#modulo18" role="menuitem">1️⃣8️⃣ CONSULTA DE PLANES</a>
+        <a href="#modulo19" role="menuitem">1️⃣9️⃣ CIERRE DE CAJA</a>
+        <a href="#modulo20" role="menuitem">2️⃣0️⃣ REPORTE DE FACTURADO</a>
+        <a href="#modulo21" role="menuitem">2️⃣1️⃣ Autorizar % MENOR DE ABONO EN ORDEN DE TRABAJO</a>
+        <a href="#ayuda" role="menuitem">🆘 Ayuda y Soporte</a>
+      </div>
+    </div>
+
+    <!-- PORTADA -->
+    <img id="img_41" src="img/shalom41.png" style="max-width:10%; height:auto; align-items: center;">
+
+    <h1 class="main-title">MANUAL DE COUNTER<br>SHALOMSOFT</h1>
+    <p class="subtitle">Sistema Integral de Gestión Dental - Guía Completa para Usuarios</p>
+    <img src="img/shalom54.png" alt="Portada del Manual Shalomsoft - Sistema de Gestión Médica"
+      style="width:60%; height:auto; margin-top: 30px;" loading="lazy">
+  </div>
+
+  <!-- ÍNDICE CON ESTRUCTURA SEMÁNTICA -->
+  <div id="INDICE" class="section">
+    <div class="breadcrumbs">
+      <span><a href="#inicio">Inicio</a></span>
+      <span>Índice</span>
+    </div>
+    <h2> ÍNDICE </h2>
+
+    <!-- SECCIÓN B: ORDENES Y CAJA -->
+    <div class="index-section section-a">
+      <div class="index-header">
+        <h3 style="color: var(--color-section-a); margin: 0; font-size: 1.3rem;">PASOS PARA COUNTER</h3>
+        <div class="section-badge">
+          SECCIÓN B<br>
+          <small>COUNTER</small><br>
+          <small style="font-size: 0.8rem; opacity: 0.8;">(ORDENES Y CAJA)</small>
+        </div>
+      </div>
+      <ul class="index-list">
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO ABRIR EL SISTEMA SHALOMSOFT?</span>
+          <span class="index-item-page">0</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO CREAR UN PACIENTE (1/2)?</span>
+          <span class="index-item-page">1</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO CREAR UN PACIENTE (2/2)?</span>
+          <span class="index-item-page">1</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO VISUALIZAR PACIENTES SIN AUTORIZAR?</span>
+          <span class="index-item-page">2</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO AUTORIZAR PACIENTES IGUALADOS Y COMPLEMENTARIOS?</span>
+          <span class="index-item-page">3</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO INTRODUCIR UNA DEUDA ANTERIOR? </span>
+          <span class="index-item-page">4</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO GENERAR DOCUMENTOS DE PACIENTES PARA ARS?</span>
+          <span class="index-item-page">5</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO CREAR FACTURAS ADICIONALES AL MISMO PACIENTE?</span>
+          <span class="index-item-page">6</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO REALIZAR LA FACTURACIÓN A PLAZOS DESDE FACTURA A PACIENTE?</span>
+          <span class="index-item-page">7</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO REFACTURAR UNA FACTURA?</span>
+          <span class="index-item-page">8</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO APLICAR PORCENTAJES A LAS FACTURAS?</span>
+          <span class="index-item-page">9</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO CAMBIAR EL NÚMERO DE AUTORIZACIÓN EN UNA FACTURA?</span>
+          <span class="index-item-page">10</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO CAMBIAR LA FORMA DE PAGO A UN DOCUMENTO?</span>
+          <span class="index-item-page">11</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO COBRAR A PACIENTES CON PENDIENTES DE COBRO?</span>
+          <span class="index-item-page">12</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO REALIZAR UNA DEVOLUCIÓN A PACIENTE?</span>
+          <span class="index-item-page">13</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO REIMPRIMIR DOCUMENTOS?</span>
+          <span class="index-item-page">14</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO ANEXAR DOCUMENTOS A SERVICIOS?</span>
+          <span class="index-item-page">15</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO REALIZAR EL ENVÍO Y LA RECEPCIÓN DE FACTURAS?</span>
+          <span class="index-item-page">16</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO CONSULTAR LOS PRECIOS DE LOS SERVICIOS?</span>
+          <span class="index-item-page">17</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO CONSULTAR LOS PLANES?</span>
+          <span class="index-item-page">18</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO REALIZAR EL CIERRE DE CAJA?</span>
+          <span class="index-item-page">19</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO GENERAR EL REPORTE DE FACTURADO?</span>
+          <span class="index-item-page">20</span>
+        </li>
+        <li class="index-item">
+          <span class="index-item-text">¿CÓMO PUEDO AUTORIZAR UN PORCENTAJE MENOR DE ABONO EN ÓRDENES DE TRABAJO (SEGÚN
+            PERMISOS)?</span>
+          <span class="index-item-page">21</span>
+        </li>
+      </ul>
+    </div>
+    </div>
+
+    <div class="index-separator"></div>
+
+    <!-- SECCIONES DEL MANUAL -->
+    <div id="modulo0" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 0</span>
+      </div>
+      <h2>0️⃣ MÓDULO 0: ABRIR SISTEMA SHALOMSOFT</h2>
+      <img src="img/shalom1.png"
+        alt="Pantalla de inicio de sesión del sistema Shalomsoft con campos de usuario y contraseña"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <p><strong>📝 Resumen:</strong> El acceso requiere dos contraseñas: una general del sistema y otra personal. Es
+        responsabilidad de cada usuario mantener su perfil seguro.</p>
+
+      <div class="section-nav">
+        <span></span>
+        <a href="#modulo1" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo1" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 1</span>
+      </div>
+      <h2>1️⃣ MÓDULO 1: CREACIÓN DE PACIENTE</h2>
+      <img src="img/shalom2.png" alt="Formulario de creación de paciente paso 1 - Datos personales básicos"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <img src="img/shalom3 - copia.png"
+        alt="Formulario de creación de paciente paso 2 - Datos de ARS y tipo de paciente"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <p><strong>📝 Resumen:</strong> Verifique siempre la cédula antes de crear un nuevo registro. Los datos de ARS y
+        tipo (titular/dependiente) son obligatorios.</p>
+
+      <div class="section-nav">
+        <a href="#modulo0" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo2" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo2" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 2</span>
+      </div>
+      <h2>2️⃣ MÓDULO 2: COMO VISUALIZAR PACIENTES SIN AUTORIZAR</h2>
+      <img src="img/shalom11.png" alt="Interfaz para visualizar pacientes sin autorizar - Selección de paciente"
+        style="max-width:100%; height:auto;" loading="lazy">
+
+      <ul class="step-list">
+        <li class="step-item">“Seleccione el apartado "Seguimientos", a continuación la opción "Pacientes pendientes de
+          autorizar".</li>
+      </ul>
+
+      <div class="section-nav">
+        <a href="#modulo1" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo3" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo3" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 3</span>
+      </div>
+      <h2>3️⃣ MÓDULO 3: AUTORIZAR PACIENTES- IGUALADOS Y COMPLEMENTARIOS</h2>
+      <img src="img/shalom10.png"
+        alt="Configuración de factura a plazos - Campos de abono inicial, cuotas y periodicidad"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <ul class="step-list">
+        <li class="step-item">“Haga clic en el botón “Autorizar” y, a continuación, confirme la acción seleccionando
+          ‘Sí”.</li>
+        <li class="step-item">“Seleccione la fecha hasta la cual el paciente estará autorizado”.</li>
+      </ul>
+
+      <div class="section-nav">
+        <a href="#modulo2" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo4" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo4" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 4</span>
+      </div>
+      <h2>4️⃣ MÓDULO 4: CÓMO INTRODUCIR DEUDA ANTERIOR</h2>
+      <img src="img/shalom9.png" alt="Botón de refacturación en interfaz de paciente - Ubicación y funcionamiento"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <ul class="step-list">
+        <li class="step-item"> “Seleccione el apartado “Factura a paciente” y, una vez seleccionado el paciente, elija
+          en el campo “Tipo” la opción “Factura a crédito”.</li>
+        <li class="step-item">“Haga clic en el botón "Avance”.</li>
+        <li class="step-item">“Agregue el servicio mediante su código; de forma automática, el sistema mostrará el monto
+          correspondiente en el campo ‘Pendiente”.</li>
+        <li class="step-item">“Ingrese el código del servicio y el monto se reflejará automáticamente en el apartado
+          “Pendiente”.</li>
+      </ul>
+
+      <div class="section-nav">
+        <a href="#modulo3" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo5" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo5" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 5</span>
+      </div>
+      <h2>5️⃣ MÓDULO 5: GENERAR DOCUMENTO PARA ARS</h2>
+      <img src="img/shalom34.png" alt="Campo de porcentaje de descuento en factura - Ubicación y uso"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <li class="step-item"> Diríjase a la barra de menú superior, seleccione la pestaña “Reclamaciones” y elija la
+        opción “Generar Archivo de Documento de Paciente Para ARS”.</li>
+      <li class="step-item">Ingrese el número de Factura Reclamación, el rango de fechas, la Sucursal y la ARS o Plan
+        correspondiente. Una vez validados los datos, haga clic en el botón Generar Archivo. El sistema procesará la
+        información y creará el documento PDF necesario para el trámite.</li>
+
+      <div class="section-nav">
+        <a href="#modulo4" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo6" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo6" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 6</span>
+      </div>
+      <h2>6️⃣ MÓDULO 6: COMO CREAR FACTURAS ADICIONALES AL MISMO PACIENTE</h2>
+
+      <img src="img/shalom4.png" alt="Interfaz de cobro de pacientes con pendientes paso 1 - Selección de paciente"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <img src="img/shalom5.png" alt="Interfaz de cobro de pacientes con pendientes paso 2 - Formulario de pago"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <ul class="step-list">
+        <li class="step-item">“Seleccione el apartado "Más”.</li>
+        <li class="step-item">“Seleccione el plan correspondiente”.</li>
+        <li class="step-item">“Seleccione los servicios correspondientes”.</li>
+      </ul>
+
+      <div class="section-nav">
+        <a href="#modulo5" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo7" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo7" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 7</span>
+      </div>
+      <h2>7️⃣ MÓDULO 7: COLOCAR FACTURA A PLAZOS DESDE FACTURA A PACIENTE </h2>
+      <img src="img/shalom6.png" alt="Interfaz de autorización de pacientes - Botón y configuración de fechas"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <ul class="step-list">
+        <li class="step-item"> “Seleccione el apartado “Factura a paciente”.</li>
+        <li class="step-item">“Seleccione la sucursal y, a continuación, el paciente correspondiente”.</li>
+        <li class="step-item">“Seleccione los servicios correspondientes mediante su código”.</li>
+        <li class="step-item">“Haga clic en el botón ‘Avance’. A continuación, ingrese el monto del avance que realizará
+          el paciente, la cantidad de cuotas para el saldo pendiente y la periodicidad en días de cada cuota”.
+        </li>
+      </ul>
+
+      <div class="section-nav">
+        <a href="#modulo6" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo8" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo8" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 8</span>
+      </div>
+      <h2>8️⃣ MÓDULO 8: COMO REFACTURAR</h2>
+      <img src="img/shalom7.png" alt="Lista de pacientes pendientes de autorizar - Ubicación en el menú"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <li class="step-item"> “Seleccione el apartado ‘Factura a paciente”.</li>
+      <li class="step-item">“Seleccione la sucursal correspondiente”.</li>
+      <li class="step-item">“Busque al paciente y selecciónelo”.</li>
+      <li class="step-item">“Haga clic en el botón “Refacturar”.
+      </li>
+
+      <div class="section-nav">
+        <a href="#modulo7" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo9" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo9" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 9</span>
+      </div>
+      <h2>9️⃣ MÓDULO 9: COMO PONER PORCENTAJE A LAS FACTURAS</h2>
+      <img src="img/shalom8.png" alt="Interfaz de cobro de pacientes con pendientes paso 1 - Selección de paciente"
+        style="max-width:100%; height:auto;" loading="lazy">
+
+      <ul class="step-list">
+        <li class="step-item">“En el apartado ‘% Descuento’, ingrese el porcentaje correspondiente”.</li>
+      </ul>
+
+      <div class="section-nav">
+        <a href="#modulo8" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo10" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo10" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 10</span>
+      </div>
+      <h2>🔟 MÓDULO 10: Cambiar numero de autorización en factura</h2>
+      <img src="img/shalom30.png" alt="Interfaz de cuadre de caja - Campos de efectivo y tarjeta"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <ul class="step-list">
+        <li class="step-item">Acceda al menú “Procesos” del sistema Shalomsoft y seleccione la opción “Cambiar Nro. de
+          Autorización en Factura”.</li>
+        <li class="step-item">En la ventana Cambiar “Nro. de Autorización en Factura”, ingrese la sucursal y el Número
+          de la factura correspondiente.</li>
+        <li class="step-item">Digite el Nro. de Autorización correspondiente en el campo “Nuevo Nro. Autorización” y
+          haga clic en el botón “Cambiar Nro. de Autorización” para aplicar la modificación</li>
+      </ul>
+
+      <div class="section-nav">
+        <a href="#modulo19" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo11" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo11" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 11</span>
+      </div>
+      <h2>1️⃣1️⃣ MÓDULO 11: COMO CAMBIAR LA FORMA DE PAGO A UN DOCUMENTO</h2>
+      <img src="img/shalom38.png" alt="Creación de orden de trabajo de laboratorio - Selección de servicios"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <img src="img/shalom39.png" alt="Creación de orden de trabajo de laboratorio - Selección de servicios"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <ul class="step-list">
+        <li class="step-item">Diríjase a la barra de menú superior y haga clic en la pestaña “Procesos”. En el menú
+          desplegable, seleccione la opción “Cambiar Forma de Pago a Documento” para abrir la interfaz de edición.</li>
+        <li class="step-item">Seleccione el tipo de Documento (ej. Factura a Paciente), Identifique la Sucursal y el
+          Número de factura correspondiente. El sistema cargará automáticamente la información del emisor y la fecha
+          original.</li>
+        <li class="step-item">Ingrese los valores y datos de referencia, como el No. Aprobación o Lote en caso de
+          transacciones con tarjeta. </li>
+      </ul>
+
+      <div class="section-nav">
+        <a href="#modulo10" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo12" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo12" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 12</span>
+      </div>
+      <h2>1️⃣2️⃣ MÓDULO 12: COBRAR A PACIENTES- PENDIENTES DE COBRO</h2>
+      <img src="img/shalom12.png" alt="Generación de reporte de órdenes de trabajo - Filtros y opciones"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <img src="img/shalom13.png" alt="Generación de reporte de órdenes de trabajo - Filtros y opciones"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <ul class="step-list">
+        <li class="step-item">“Seleccione el apartado ‘Pendiente de cobro’. A continuación, seleccione la sucursal,
+          busque al paciente, selecciónelo y haga clic en el botón “Cobrar”.</li>
+        <li class="step-item">“Una vez que haya hecho clic en el botón ‘Cobrar’, ingrese todos los datos
+          correspondientes, incluyendo la forma de pago (efectivo, tarjeta, cheque o depósito/transferencia), el número
+          de aprobación, el lote, etc.</li>
+        <li class="step-item">“Haga clic en el botón ‘Convertir a factura e imprimir”.</li>
+      </ul>
+
+      <div class="section-nav">
+        <a href="#modulo11" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo13" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo13" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 13</span>
+      </div>
+      <h2>1️⃣3️⃣ MÓDULO 13: REIMPRIMIR DOCUMENTOS</h2>
+      <img src="img/shalom17.png" alt="Opción de reimprimir documentos desde factura - Ubicación del botón"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <p>En el apartado "Factura a paciente", una vez seleccionado el paciente, haga clic en "Imprimir".</p>
+
+      <div class="section-nav">
+        <a href="#modulo12" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo14" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo14" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 14</span>
+      </div>
+      <h2>1️⃣4️⃣ MÓDULO 14: Devolución a paciente</h2>
+      <img src="img/shalom35.png"
+        alt="Configuración de reporte de entrada diaria paso 1 - Selección de fecha y sucursal"
+        style="max-width:100%; height:auto;" loading="lazy">
+
+      <ul class="step-list">
+        <li class="step-item">“Seleccione el apartado “Factura a Paciente”.</li>
+        <li class="step-item">“Seleccione la sucursal correspondiente y busque al paciente”.</li>
+        <li class="step-item">“Haga clic en el apartado “DOC”.</li>
+      </ul>
+
+      <div class="section-nav">
+        <a href="#modulo13" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo15" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo15" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 15</span>
+      </div>
+      <h2>1️⃣5️⃣ MÓDULO 15: SERVICIOS ANEXAR DOCUMENTOS</h2>
+      <img src="img/shalom22.png" alt="Configuración de reporte de facturado paso 1 - Selección de criterios"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <img src="img/shalom23.png" alt="Configuración de reporte de facturado paso 2 - Generación y visualización"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <ul class="step-list">
+        <li class="step-item">“Seleccione el apartado “Factura a Paciente”.</li>
+        <li class="step-item">“Seleccione la sucursal correspondiente y busque al paciente”.</li>
+        <li class="step-item">“Haga clic en el apartado “DOC”.</li>
+      </ul>
+
+      <div class="section-nav">
+        <a href="#modulo14" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo16" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo16" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 16</span>
+      </div>
+      <h2>1️⃣6️⃣ MÓDULO 16: envío y recepción de facturas</h2>
+      <img src="img/shalom33.png" alt="Interfaz para anexar documentos paso 1 - Acceso a la sección DOC"
+        style="max-width:100%; height:auto;" loading="lazy">
+
+      <ul class="step-list">
+        <li class="step-item">En el menú superior del sistema, haga clic en la pestaña “Reclamaciones” y seleccione la
+          opción “Envío y Recepción de Facturas”. Esto abrirá la ventana operativa donde se gestionan los lotes de
+          facturación.</li>
+        <li class="step-item">Verifique la Sucursal de origen, el Número de envío y la fecha correspondiente. Una vez
+          verificado el contenido del envío, utilice el botón “Recibida” Una vez verificado el contenido del envío,
+          utilice el botón Recibida. </li>
+      </ul>
+
+      <div class="section-nav">
+        <a href="#modulo15" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo17" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo17" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 17</span>
+      </div>
+      <h2>1️⃣7️⃣ MÓDULO 17: CONSULTA DE PRECIO DE UN SERVICIO</h2>
+      <img src="img/shalom36.png" alt="Interfaz para anexar documentos paso 1 - Acceso a la sección DOC"
+        style="max-width:100%; height:auto;" loading="lazy">
+
+      <ul class="step-list">
+        <li class="step-item">Diríjase a la barra de menú superior y haga clic en la pestaña “Consulta”. En el listado
+          desplegable, seleccione la opción “Consulta de Precio de un Servicio”.</li>
+        <li class="step-item">Paso 2: Seleccione la Sucursal, identifique el Servicio específico y defina la
+          ARS/Convenio si aplica y presione el botón “Refrescar” para que el sistema muestre en la tabla inferior el
+          desglose de precios, valores de cobertura y el neto a pagar por el paciente. </li>
+      </ul>
+
+      <div class="section-nav">
+        <a href="#modulo16" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo18" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo18" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 18</span>
+      </div>
+      <h2>1️⃣8️⃣ MÓDULO 18: CAMBIAR NUMERO DE AUTORIZACION EN FACTURA</h2>
+
+      <img src="img/shalom30.png" alt="Interfaz para anexar documentos paso 1 - Acceso a la sección DOC"
+        style="max-width:100%; height:auto;" loading="lazy">
+
+      <ul class="step-list">
+        <li class="step-item">En la barra de herramientas principal, diríjase a la pestaña “Consulta” y seleccione en el
+          menú desplegable la opción “Consulta de Planes”.</li>
+        <li class="step-item">Ingrese o busque la ARS/Convenio correspondiente y seleccione el Plan específico que desea
+          auditar..</li>
+      </ul>
+
+      <div class="section-nav">
+        <a href="#modulo17" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo19" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo19" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 20</span>
+      </div>
+      <h2>1️⃣9️⃣ MÓDULO 19: PASOS PARA EL CIERRE DE CAJA</h2>
+      <img src="img/shalom14.png" alt="Interfaz para anexar documentos paso 1 - Acceso a la sección DOC"
+        style="max-width:100%; height:auto;" loading="lazy">
+
+      <ul class="step-list">
+        <li class="step-item">“Seleccione el apartado "Cuadre de caja".</li>
+        <li class="step-item">“Busque y seleccione la sucursal correspondiente.”</li>
+        <li class="step-item">“Ingrese el monto en efectivo en el campo "Cantidad" y el monto correspondiente a tarjeta
+          en "Valor arqueo”.</li>
+        <li class="step-item">“Haga clic en "Actualizar", luego seleccione "Guardar" y, para cerrar la caja, haga clic
+          en "Cerrar caja".</li>
+      </ul>
+
+      <div class="section-nav">
+        <a href="#modulo18" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo20" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo20" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 20</span>
+      </div>
+      <h2>2️⃣0️⃣ MÓDULO 20: REPORTE DE FACTURADO</h2>
+      <img src="img/SHALOM43.png" alt="Interfaz para anexar documentos paso 1 - Acceso a la sección DOC"
+        style="max-width:100%; height:auto;" loading="lazy">
+      <img src="img/shalom45.png" alt="Interfaz para anexar documentos paso 1 - Acceso a la sección DOC"
+        style="max-width:100%; height:auto;" loading="lazy">
+
+      <ul class="step-list">
+        <li class="step-item">“Seleccione el apartado ‘Reportes’ y, a continuación, haga clic en ‘Reporte de
+          Facturado’.”</li>
+        <li class="step-item">“Seleccione la fecha que desea revisar.” </li>
+        <li class="step-item">“Seleccione la sucursal correspondiente. A continuación, seleccione el tipo de reporte a
+          generar, eligiendo entre “Resumido” o “Detallado”. Finalmente, defina el alcance del reporte seleccionando una
+          de las siguientes opciones: “Todos”, “Reclamables” o “No reclamables”. </li>
+        <li class="step-item">“A continuación, haga clic en ‘Generar Reporte’.”</li>
+      </ul>
+
+      <div class="section-nav">
+        <a href="#modulo19" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#modulo21" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="modulo21" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Módulo 21</span>
+      </div>
+      <h2>2️⃣1️⃣ MÓDULO 21: Autorizar % menor de abono en orden de trabajo</h2>
+      <img src="img/shalom29.png" alt="Interfaz para anexar documentos paso 1 - Acceso a la sección DOC"
+        style="max-width:100%; height:auto;" loading="lazy">
+
+      <ul class="step-list">
+        <li class="step-item"> Acceda al menú Procesos del sistema Shalomsoft, seleccione la opción Autorizar % Menor de
+          Abono en Orden de Trabajo.</li>
+        <li class="step-item">En la ventana “Autorizar % Menor de Abono en Orden de Trabajo”, seleccione la Sucursal y
+          el Documento correspondiente. Verifique la información del registro, incluyendo Doctor, Monto Facturado y
+          Monto Abonado, e ingrese el valor correspondiente en el campo “Porciento Autorizado” (%). </li>
+        <li class="step-item">Haga clic en el botón Aplicar Porciento Autorizado para guardar y aplicar la autorización.
+        </li>
+      </ul>
+
+      <div class="section-nav">
+        <a href="#modulo20" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <a href="#ayuda" class="nav-btn next">
+          Siguiente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="ayuda" class="section">
+      <div class="breadcrumbs">
+        <span><a href="#inicio">Inicio</a></span>
+        <span><a href="#INDICE">Índice</a></span>
+        <span>Ayuda</span>
+      </div>
+      <h2> Ayuda y Soporte Técnico</h2>
+      <div class="alert info">
+        <span class="alert-icon"></span>
+        <div>
+          <strong>Contáctanos:</strong><br>
+          <strong>Lunes a Viernes:</strong> 8:00 a.m. – 6:00 p.m.<br>
+          <strong>Sábados:</strong> 9:00 a.m. - 1:00 p.m.<br>
+        </div>
+      </div>
+      <p style="margin-top: 20px;">Nuestro equipo de soporte está disponible para ayudarte con cualquier consulta o
+        problema técnico que puedas tener.</p>
+
+      <div class="section-nav">
+        <a href="#modulo21" class="nav-btn prev">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          Anterior
+        </a>
+        <span></span>
+      </div>
+    </div>
+
+    <img src="img/shalom24.png" alt="Pie de página del manual Shalomsoft - Información de derechos y versión"
+      style="width:100%; height:auto;" loading="lazy">
+
+    <!-- BOTÓN DE VOLVER AL INICIO -->
+    <button class="back-to-top" id="backToTop" aria-label="Volver al inicio">↑</button>
+
+    <!-- SCRIPTS -->
+    <script>
+      // === THEME TOGGLE ===
+      const themeToggle = document.getElementById('themeToggle');
+      const htmlElement = document.documentElement;
+      // Verificar preferencia del usuario
+      const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ?
+        'dark' : 'light');
+      htmlElement.setAttribute('data-theme', savedTheme);
+      // Actualizar icono
+      function updateThemeIcon() {
+        const icon = themeToggle.querySelector('svg');
+        if (savedTheme === 'dark') {
+          icon.innerHTML =
+            `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />`;
+        } else {
+          icon.innerHTML =
+            `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />`;
+        }
+      }
+      updateThemeIcon();
+      themeToggle.addEventListener('click', () => {
+        const newTheme = htmlElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        htmlElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateThemeIcon();
+        if (newTheme === "dark") {
+          document.getElementById("img_41").src = "img/shalom40.png";
+        } else {
+          document.getElementById("img_41").src = "img/shalom41.png";
+        }
+        showToast(newTheme === 'dark' ? '🌙 Modo oscuro activado' : '☀️ Modo claro activado', 'info');
+      });
+      // === MENÚ DESPLEGABLE ===
+      const menuToggle = document.getElementById('menuToggle');
+      const dropdownMenu = document.getElementById('dropdownMenu');
+      menuToggle.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const isExpanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', !isExpanded);
+        dropdownMenu.classList.toggle('active');
+      });
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.menu-container')) {
+          dropdownMenu.classList.remove('active');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+      // === TOAST NOTIFICATION ===
+      function showToast(message, type = 'info') {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.className = 'toast';
+        toast.classList.add(type, 'show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000);
+      }
+      // === BÚSQUEDA EN MENÚ ===
+      const searchInput = document.getElementById('menuSearch');
+      let noResultsElement = null;
+      searchInput.addEventListener('keyup', function(e) {
+        const query = this.value.toLowerCase().trim();
+        const links = document.querySelectorAll('#dropdownMenu a');
+        let visibleCount = 0;
+        links.forEach(link => {
+          const text = link.textContent.toLowerCase();
+          if (text.includes(query)) {
+            link.style.display = 'block';
+            visibleCount++;
+          } else {
+            link.style.display = 'none';
+          }
+        });
+        // Eliminar mensaje anterior si existe
+        if (noResultsElement) {
+          noResultsElement.remove();
+          noResultsElement = null;
+        }
+        // Mostrar mensaje si no hay resultados
+        if (visibleCount === 0 && query.length > 0) {
+          noResultsElement = document.createElement('div');
+          noResultsElement.style.padding = '12px';
+          noResultsElement.style.textAlign = 'center';
+          noResultsElement.style.color = '#777';
+          noResultsElement.style.borderTop = '1px solid #eee';
+          noResultsElement.style.backgroundColor = '#f9f9f9';
+          noResultsElement.style.fontSize = '0.9rem';
+          noResultsElement.textContent = 'No se encontraron resultados';
+          document.querySelector('.search-container').parentNode.insertBefore(
+            noResultsElement,
+            document.querySelector('.search-container').nextSibling
+          );
+        }
+      });
+      // === EVENTO ENTER EN BÚSQUEDA ===
+      searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const visibleLinks = Array.from(document.querySelectorAll('#dropdownMenu a'))
+            .filter(link => link.style.display !== 'none');
+          if (visibleLinks.length > 0) {
+            visibleLinks[0].click();
+            setTimeout(() => {
+              dropdownMenu.classList.remove('active');
+              menuToggle.setAttribute('aria-expanded', 'false');
+              searchInput.value = '';
+              if (noResultsElement) {
+                noResultsElement.remove();
+                noResultsElement = null;
+              }
+              showToast(`Navegando a: ${visibleLinks[0].textContent}`, 'success');
+            }, 300);
+          }
+        }
+      });
+      menuToggle.addEventListener('click', function() {
+        searchInput.focus();
+      });
+      searchInput.addEventListener("focus", (event) => {
+        event.target.style.background = "#F5F5F5";
+      });
+      searchInput.addEventListener("blur", (event) => {
+        event.target.style.background = "";
+        event.target.value = '';
+      });
+      // === SCROLL SUAVE ===
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          const target = document.querySelector(targetId);
+          if (target) {
+            // Cerrar menú si está abierto
+            dropdownMenu.classList.remove('active');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            window.scrollTo({
+              top: target.offsetTop - 20,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+      // === BOTÓN VOLVER ARRIBA ===
+      const backToTopBtn = document.getElementById('backToTop');
+      window.addEventListener('scroll', function() {
+        // Mostrar/ocultar botón
+        if (window.pageYOffset > 300) {
+          backToTopBtn.classList.add('show');
+        } else {
+          backToTopBtn.classList.remove('show');
+        }
+        // Progress bar
+        const scrollTop = document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight;
+        const clientHeight = document.documentElement.clientHeight;
+        const scrolled = (scrollTop / (scrollHeight - clientHeight)) * 100;
+        document.getElementById('progressBar').style.width = scrolled + '%';
+        // Resaltar sección activa en menú
+        updateActiveSection();
+      });
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+        showToast('↑ Volviendo al inicio', 'info');
+      });
+
+      function updateActiveSection() {
+        const sections = document.querySelectorAll('.section');
+        const menuLinks = document.querySelectorAll('#dropdownMenu a');
+        let currentSection = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 100;
+          if (pageYOffset >= sectionTop) {
+            currentSection = section.getAttribute('id');
+          }
+        });
+        menuLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${currentSection}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+      // === DESTACAR SECCIÓN ACTIVA ===
+      const sections = document.querySelectorAll('.section');
+      const observerOptions = {
+        rootMargin: '-40% 0px -40% 0px',
+        threshold: 0
+      };
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          } else {
+            entry.target.classList.remove('active');
+          }
+        });
+      }, observerOptions);
+      sections.forEach(section => {
+        sectionObserver.observe(section);
+      });
+      // === ACCESSIBILITY: FOCUS MANAGEMENT ===
+      menuToggle.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          dropdownMenu.classList.remove('active');
+          this.setAttribute('aria-expanded', 'false');
+          this.focus();
+        }
+      });
+      dropdownMenu.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          dropdownMenu.classList.remove('active');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.focus();
+        }
+      });
+      // === PRELOAD IMAGES ON HOVER ===
+      document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+        img.addEventListener('mouseenter', function() {
+          if (this.complete) return;
+          this.setAttribute('loading', 'eager');
+        });
+      });
+      // === SHORTCUTS DE TECLADO ===
+      document.addEventListener('keydown', function(e) {
+        // Ctrl + K para abrir búsqueda
+        if (e.ctrlKey && e.key === 'k') {
+          e.preventDefault();
+          searchInput.focus();
+          showToast('⌨️ Búsqueda activada (Ctrl+K)', 'info');
+        }
+        // Ctrl + / para toggle tema
+        if (e.ctrlKey && e.key === '/') {
+          e.preventDefault();
+          themeToggle.click();
+        }
+        // Escape para cerrar menú
+        if (e.key === 'Escape' && dropdownMenu.classList.contains('active')) {
+          dropdownMenu.classList.remove('active');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+      // === MOSTRAR TOAST DE BIENVENIDA ===
+      setTimeout(() => {
+        showToast('📚 Manual Shalomsoft cargado correctamente', 'success');
+      }, 1000);
+    </script>
+</body>
+
+</html>
